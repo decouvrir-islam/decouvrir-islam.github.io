@@ -11,7 +11,7 @@
    ou la liste des fichiers ci-dessous.
    ========================================================================== */
 
-const VERSION = "v3";
+const VERSION = "v4";
 const CACHE = `decouvrir-islam-${VERSION}`;
 const NETWORK_TIMEOUT_MS = 4000;
 
