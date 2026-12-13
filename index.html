@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Découvrir l'islam — Édition numérique intégrale</title>
+  <meta name="description" content="Découvrir l'islam : ouvrage complet de Rachid Maach structuré en rubriques modernes — Qui est Allah, le prophète Mohamed, le Coran, les croyances, et réponses aux préjugés." />
+  <!-- Application installable (PWA) -->
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#faf8f5" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Découvrir l'islam" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <!-- Icônes : voir icons/LISEZMOI.md -->
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+
+  <link rel="preload" href="fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Barre de progression de lecture -->
+  <div class="reading-progress" aria-hidden="true">
+    <div class="reading-progress__bar" id="readingProgressBar"></div>
+  </div>
+
+  <!-- En-tête principal -->
+  <header class="topbar">
+    <div class="topbar__left">
+      <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Ouvrir le menu des rubriques" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <a href="#accueil" class="brand" id="brandLink">
+        <span class="brand__mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        </span>
+        <span class="brand__text">
+          <strong>Découvrir l'islam</strong>
+          <small>Édition numérique intégrale</small>
+        </span>
+      </a>
+    </div>
+
+    <div class="topbar__search">
+      <div class="search-box">
+        <svg class="search-box__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="search" id="searchInput" placeholder="Rechercher un thème, un verset, une citation…" aria-label="Rechercher dans l'ouvrage" autocomplete="off" />
+        <kbd class="search-box__kbd" id="searchKbd">/</kbd>
+        <button class="search-box__clear" id="searchClearBtn" aria-label="Effacer la recherche" hidden>&times;</button>
+      </div>
+    </div>
+
+    <div class="topbar__actions">
+      <div class="font-controls" role="group" aria-label="Taille du texte">
+        <button class="icon-btn" id="fontDecreaseBtn" title="Réduire le texte" aria-label="Réduire la taille du texte">A-</button>
+        <button class="icon-btn" id="fontIncreaseBtn" title="Agrandir le texte" aria-label="Augmenter la taille du texte">A+</button>
+      </div>
+      <button class="pill-btn" id="viewModeBtn" title="Basculer entre la vue par rubrique et la lecture continue">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/></svg>
+        <span id="viewModeLabel">Tout lire</span>
+      </button>
+      <button class="icon-btn" id="themeToggleBtn" title="Changer de thème" aria-label="Basculer le mode sombre">
+        <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Overlay mobile pour le menu -->
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <!-- Structure principale -->
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Navigation par rubriques">
+      <div class="sidebar__header">
+        <span class="sidebar__label">Sommaire</span>
+        <button class="icon-btn sidebar__close" id="sidebarCloseBtn" aria-label="Fermer le menu">&times;</button>
+      </div>
+      <nav class="sidebar__nav" id="sidebarNav"></nav>
+    </aside>
+
+    <main class="main" id="mainContent" tabindex="-1">
+      <!-- Contenu injecté dynamiquement par script.js -->
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div>
+        <strong>Découvrir l'islam</strong> - Issu du <a href="fr-decouvrir-lislam-reseaux.pdf" target="_blank" rel="noopener">PDF de Rachid Maach</a> (1ère édition : 2020, libre de droits).
+      </div>
+      <div class="site-footer__links">
+        <a href="#credits">Crédits &amp; remerciements</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bandeau d'aide à l'installation (affiché par script.js sur Android / iPhone) -->
+  <div class="install-banner" id="installBanner" role="region" aria-label="Installer l'application" hidden>
+    <span class="install-banner__icon" aria-hidden="true">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+    </span>
+    <div class="install-banner__text">
+      <strong>Installer l'application</strong>
+      <span>Accès direct depuis l'écran d'accueil et lecture même sans connexion.</span>
+    </div>
+    <div class="install-banner__actions">
+      <button class="btn-primary install-banner__btn" id="installBannerBtn">Installer</button>
+      <button class="icon-btn install-banner__close" id="installBannerClose" aria-label="Plus tard">&times;</button>
+    </div>
+  </div>
+
+  <!-- Guide d'installation pas à pas (contenu rempli par script.js selon l'appareil) -->
+  <div class="install-sheet" id="installSheet" hidden>
+    <div class="install-sheet__backdrop" data-close-install></div>
+    <div class="install-sheet__panel" role="dialog" aria-modal="true" aria-labelledby="installSheetTitle">
+      <button class="icon-btn install-sheet__close" data-close-install aria-label="Fermer">&times;</button>
+      <h2 class="install-sheet__title" id="installSheetTitle">Installer l'application</h2>
+      <div id="installSheetBody"></div>
+    </div>
+  </div>
+
+  <button class="scroll-top-btn" id="scrollTopBtn" aria-label="Remonter en haut" hidden>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <script src="data/content.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
